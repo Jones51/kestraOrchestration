@@ -4,17 +4,10 @@
 Orders and products live in separate files. Analysis needs them joined and available to an application, without manual steps.
 
 ## Architecture
-```mermaid
-flowchart LR
-    T["PostgreSQL trigger (every 30s)"] --> P
-    subgraph P["Parallel"]
-      A["download orders.csv"] --> A2[("orders")]
-      B["download products.csv"] --> B2[("products")]
-    end
-    A2 --> J["SQL join"]
-    B2 --> J
-    J --> M[("MongoDB: order_details")]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/architecture-dark.png">
+  <img alt="Flow: a PostgreSQL trigger starts Kestra, orders and products load into PostgreSQL in parallel, are joined with SQL and loaded into MongoDB." src="img/architecture.png" width="100%">
+</picture>
 
 ## Stack
 Kestra · PostgreSQL · MongoDB · SQL
