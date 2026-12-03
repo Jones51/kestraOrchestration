@@ -35,9 +35,3 @@ Kestra · PostgreSQL · MongoDB · SQL
 
 ## Results
 Joined order data delivered to MongoDB by a single flow.
-
-## Next steps
-- `docker-compose.yml` for the whole stack
-- Error handling and retries
-- Data quality checks before the MongoDB load
-- Incremental load instead of full refresh
